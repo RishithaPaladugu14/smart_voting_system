@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Face Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 60px;
+        }
+
+        video, canvas {
+            border: 3px solid #333;
+            border-radius: 10px;
+        }
+
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            background: #007bff;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        #status {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>✅ Face Verification</h2>
+
+    <video id="video" width="320" height="240" autoplay></video>
+    <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+
+    <br><br>
+
+    <button onclick="startCamera()">Start Camera</button>
+    <button onclick="scanFace()">Scan Face</button>
+
+    <p id="status"></p>
+</div>
+
+<script>
+let video = document.getElementById("video");
+let canvas = document.getElementById("canvas");
+let statusText = document.getElementById("status");
+
+// ✅ START CAMERA
+function startCamera() {
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+            video.srcObject = stream;
+            statusText.innerText = "✅ Camera Started";
+            statusText.style.color = "green";
+        })
+        .catch(err => {
+            alert("Camera Error: " + err);
+        });
+}
+
+// ✅ SCAN & SEND FACE TO BACKEND
+function scanFace() {
+    statusText.innerText = "⏳ Scanning Face...";
+    statusText.style.color = "orange";
+
+    let ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    let imageData = canvas.toDataURL("image/jpeg");
+
+    fetch("/api/face/verify", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            image: imageData
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+
+        if (data.success === true) {
+            statusText.innerText = "✅ Face Verified Successfully";
+            statusText.style.color = "green";
+
+            alert("✅ Face Verified Successfully");
+            window.location.href = "/vote/cast";
+        } else {
+            statusText.innerText = "❌ Face Not Matched";
+            statusText.style.color = "red";
+
+            alert("❌ Face Match Failed\n" + data.message);
+        }
+    })
+    .catch(err => {
+        alert("❌ Backend Error");
+        console.error(err);
+    });
+}
+</script>
+
+</body>
+</html>

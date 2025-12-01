@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4 mb-4">Smart Voting System</h1>
+            <p class="lead mb-4">Secure, transparent, and efficient digital voting powered by biometric verification</p>
+            
+            <div class="row mb-5">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <i class="fas fa-fingerprint fa-3x text-primary mb-3"></i>
+                            <h5>Biometric Authentication</h5>
+                            <p class="text-muted">Secure face recognition for voter verification</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                            <h5>OTP Verification</h5>
+                            <p class="text-muted">Two-factor authentication for enhanced security</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <i class="fas fa-chart-bar fa-3x text-info mb-3"></i>
+                            <h5>Real-time Results</h5>
+                            <p class="text-muted">Live monitoring and result analysis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-3 d-md-block">
+                <a href="{{ url_for('voter_login') }}" class="btn btn-primary btn-lg me-md-3 mb-2">
+                    <i class="fas fa-user-check"></i> Voter Login
+                </a>
+                <a href="{{ url_for('admin_login') }}" class="btn btn-outline-secondary btn-lg mb-2">
+                    <i class="fas fa-cog"></i> Admin Portal
+                </a>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <h4>Voting Instructions</h4>
+                <ol class="text-start">
+                    <li>Enter your Aadhaar and Voter ID numbers</li>
+                    <li>Verify OTP sent to your mobile</li>
+                    <li>Complete face recognition scan</li>
+                    <li>Cast your vote for preferred candidate</li>
+                    <li>Submit feedback (optional)</li>
+                </ol>
+            </div>
+            <div class="col-md-6">
+                <h4>Security Features</h4>
+                <ul class="text-start">
+                    <li>One vote per verified voter</li>
+                    <li>Biometric authentication</li>
+                    <li>Encrypted data transmission</li>
+                    <li>Real-time monitoring</li>
+                    <li>Audit trail for all transactions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

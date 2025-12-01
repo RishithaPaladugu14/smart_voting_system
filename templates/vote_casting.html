@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Cast Your Vote{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="fas fa-vote-yea"></i> Cast Your Vote</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-4">
+                    <i class="fas fa-info-circle"></i>
+                    Please select your preferred candidate. You can only vote once.
+                </div>
+                
+                <form method="POST">
+                    <div class="row">
+                        {% for candidate in candidates %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card candidate-card">
+                                <div class="card-body">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" 
+                                               name="candidate_id" id="candidate{{ candidate.id }}" 
+                                               value="{{ candidate.id }}" required>
+                                        <label class="form-check-label w-100" for="candidate{{ candidate.id }}">
+                                            <div class="d-flex align-items-center">
+                                                {% if candidate.symbol_image_path %}
+                                                <img src="{{ url_for('static', filename=candidate.symbol_image_path) }}" 
+                                                     alt="{{ candidate.party_name }} symbol" 
+                                                     class="candidate-symbol me-3">
+                                                {% else %}
+                                                <div class="symbol-placeholder me-3">
+                                                    <i class="fas fa-landmark"></i>
+                                                </div>
+                                                {% endif %}
+                                                <div>
+                                                    <h6 class="mb-1">{{ candidate.name }}</h6>
+                                                    <small class="text-muted">{{ candidate.party_name }}</small>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-check-double"></i> Confirm Vote
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
