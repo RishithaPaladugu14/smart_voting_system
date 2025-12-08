@@ -3,6 +3,7 @@
 {% block title %}Admin Dashboard{% endblock %}
 
 {% block content %}
+
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h2><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
     <a href="{{ url_for('admin_logout') }}" class="btn btn-outline-danger">
@@ -10,139 +11,141 @@
     </a>
 </div>
 
-<!-- Statistics Cards -->
+<!-- ================= STATS CARDS ================= -->
 <div class="row mb-4">
     <div class="col-md-3 mb-3">
         <div class="card text-white bg-primary">
-            <div class="card-body">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        <h4>{{ total_voters }}</h4>
-                        <p class="mb-0">Total Voters</p>
-                    </div>
-                    <div class="align-self-center">
-                        <i class="fas fa-users fa-2x"></i>
-                    </div>
+            <div class="card-body d-flex justify-content-between">
+                <div>
+                    <h4>{{ total_voters }}</h4>
+                    <p class="mb-0">Total Voters</p>
                 </div>
+                <i class="fas fa-users fa-2x"></i>
             </div>
         </div>
     </div>
+
     <div class="col-md-3 mb-3">
         <div class="card text-white bg-success">
-            <div class="card-body">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        <h4>{{ total_votes }}</h4>
-                        <p class="mb-0">Votes Cast</p>
-                    </div>
-                    <div class="align-self-center">
-                        <i class="fas fa-vote-yea fa-2x"></i>
-                    </div>
+            <div class="card-body d-flex justify-content-between">
+                <div>
+                    <h4>{{ total_votes }}</h4>
+                    <p class="mb-0">Votes Cast</p>
                 </div>
+                <i class="fas fa-vote-yea fa-2x"></i>
             </div>
         </div>
     </div>
+
     <div class="col-md-3 mb-3">
         <div class="card text-white bg-info">
-            <div class="card-body">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        <h4>{{ voted_percentage }}%</h4>
-                        <p class="mb-0">Voter Turnout</p>
-                    </div>
-                    <div class="align-self-center">
-                        <i class="fas fa-chart-line fa-2x"></i>
-                    </div>
+            <div class="card-body d-flex justify-content-between">
+                <div>
+                    <h4>{{ voted_percentage }}%</h4>
+                    <p class="mb-0">Voter Turnout</p>
                 </div>
+                <i class="fas fa-chart-line fa-2x"></i>
             </div>
         </div>
     </div>
+
     <div class="col-md-3 mb-3">
         <div class="card text-white bg-warning">
-            <div class="card-body">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        <h4>{{ candidate_stats|length }}</h4>
-                        <p class="mb-0">Candidates</p>
-                    </div>
-                    <div class="align-self-center">
-                        <i class="fas fa-user-tie fa-2x"></i>
-                    </div>
+            <div class="card-body d-flex justify-content-between">
+                <div>
+                    <h4>{{ candidate_stats|length }}</h4>
+                    <p class="mb-0">Candidates</p>
                 </div>
+                <i class="fas fa-user-tie fa-2x"></i>
             </div>
         </div>
     </div>
 </div>
 
+<!-- ================= RESULTS & FEEDBACK ================= -->
 <div class="row">
-    <!-- Election Results -->
+
+    <!-- -------- ELECTION RESULTS -------- -->
     <div class="col-md-8 mb-4">
         <div class="card">
             <div class="card-header">
                 <h5 class="mb-0"><i class="fas fa-chart-bar"></i> Election Results</h5>
             </div>
-            <div class="card-body">
-                <div class="table-responsive">
-                    <table class="table table-striped">
-                        <thead>
-                            <tr>
-                                <th>Candidate</th>
-                                <th>Party</th>
-                                <th>Votes</th>
-                                <th>Percentage</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for candidate in candidate_stats %}
-                            <tr>
-                                <td>{{ candidate.name }}</td>
-                                <td>{{ candidate.party_name }}</td>
-                                <td>{{ candidate.vote_count }}</td>
-                                <td>
-                                    {% if total_votes > 0 %}
+            <div class="card-body table-responsive">
+                <table class="table table-striped text-center">
+                    <thead>
+                        <tr>
+                            <th>Candidate</th>
+                            <th>Party</th>
+                            <th>Votes</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for candidate in candidate_stats %}
+                        <tr>
+                            <td>{{ candidate.name }}</td>
+                            <td>{{ candidate.party_name }}</td>
+                            <td>{{ candidate.vote_count }}</td>
+                            <td>
+                                {% if total_votes > 0 %}
                                     {{ "%.1f"|format((candidate.vote_count / total_votes * 100)) }}%
-                                    {% else %}
+                                {% else %}
                                     0%
-                                    {% endif %}
-                                </td>
-                            </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                </div>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
-    
-    <!-- Recent Feedback -->
+
+    <!-- -------- RECENT FEEDBACK -------- -->
     <div class="col-md-4 mb-4">
         <div class="card">
             <div class="card-header">
                 <h5 class="mb-0"><i class="fas fa-comments"></i> Recent Feedback</h5>
             </div>
             <div class="card-body">
+
                 {% if recent_feedback %}
+
                     {% for feedback in recent_feedback %}
-                    <div class="border-bottom pb-2 mb-2">
+                    <div class="border-bottom pb-2 mb-3">
+
                         <div class="d-flex justify-content-between">
                             <strong>{{ feedback.voter.name }}</strong>
                             <span class="text-warning">
                                 {% for i in range(feedback.rating) %}⭐{% endfor %}
                             </span>
                         </div>
+
                         {% if feedback.comments %}
-                        <small class="text-muted">{{ feedback.comments[:50] }}{% if feedback.comments|length > 50 %}...{% endif %}</small>
+                        <small class="text-muted d-block">
+                            {{ feedback.comments[:50] }}
+                            {% if feedback.comments|length > 50 %}...{% endif %}
+                        </small>
                         {% endif %}
+
                         <div class="text-end">
-                            <small class="text-muted">{{ feedback.timestamp.strftime('%H:%M') }}</small>
+                            <small class="text-muted">
+                                {{ feedback.created_at.strftime('%H:%M') if feedback.created_at else '' }}
+                            </small>
                         </div>
+
                     </div>
                     {% endfor %}
+
                 {% else %}
                     <p class="text-muted text-center">No feedback yet</p>
                 {% endif %}
+
             </div>
         </div>
     </div>
+
 </div>
+
 {% endblock %}

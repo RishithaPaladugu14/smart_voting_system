@@ -64,7 +64,9 @@ class Feedback(db.Model):
     voter_id = db.Column(db.Integer, db.ForeignKey("voters.id"), nullable=False)
     rating = db.Column(db.Integer, nullable=False)
     comments = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.datetime.utcnow)  # 🆕 ADD THIS
     voter = db.relationship("Voter", backref=db.backref("feedback_entries", lazy=True))
+
 
 class AdminUser(db.Model):
     __tablename__ = "admin_users"
@@ -266,7 +268,7 @@ def admin_dashboard():
 
     recent_feedback = (
         Feedback.query.join(Voter)
-        .order_by(Feedback.id.desc())
+        .order_by(Feedback.created_at.desc())   # created_at use chesthunam
         .limit(10)
         .all()
     )
